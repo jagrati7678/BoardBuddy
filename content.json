@@ -1,0 +1,121 @@
+{
+ "chapters": {
+  "Mathematics": [
+   "Real Numbers",
+   "Polynomials",
+   "Pair of Linear Equations",
+   "Quadratic Equations",
+   "Arithmetic Progressions",
+   "Triangles",
+   "Coordinate Geometry",
+   "Introduction to Trigonometry",
+   "Applications of Trigonometry",
+   "Circles",
+   "Areas Related to Circles",
+   "Surface Areas and Volumes",
+   "Statistics",
+   "Probability"
+  ],
+  "Science": [
+   "Chemistry: Chemical Reactions and Equations",
+   "Chemistry: Acids, Bases and Salts",
+   "Chemistry: Metals and Non-metals",
+   "Chemistry: Carbon and its Compounds",
+   "Biology: Life Processes",
+   "Biology: Control and Coordination",
+   "Biology: How do Organisms Reproduce?",
+   "Biology: Heredity",
+   "Physics: Light, Reflection and Refraction",
+   "Physics: Human Eye and Colourful World",
+   "Physics: Electricity",
+   "Physics: Magnetic Effects of Electric Current",
+   "Biology: Our Environment"
+  ],
+  "Social Science": [
+   "History: Nationalism in Europe",
+   "History: Nationalism in India",
+   "History: Making of a Global World",
+   "History: Age of Industrialisation",
+   "History: Print Culture",
+   "Geography: Resources and Development",
+   "Geography: Forest and Wildlife",
+   "Geography: Water Resources",
+   "Geography: Agriculture",
+   "Geography: Minerals and Energy",
+   "Geography: Manufacturing Industries",
+   "Geography: Lifelines of National Economy",
+   "Political Science: Power-sharing",
+   "Political Science: Federalism",
+   "Political Science: Gender, Religion and Caste",
+   "Political Science: Political Parties",
+   "Political Science: Outcomes of Democracy",
+   "Economics: Development",
+   "Economics: Sectors of the Indian Economy",
+   "Economics: Money and Credit",
+   "Economics: Globalisation",
+   "Economics: Consumer Rights"
+  ],
+  "English": [
+   "A Letter to God",
+   "Nelson Mandela",
+   "Two Stories about Flying",
+   "From the Diary of Anne Frank",
+   "Glimpses of India",
+   "Mijbil the Otter",
+   "Madam Rides the Bus",
+   "The Sermon at Benares",
+   "The Proposal",
+   "A Triumph of Surgery",
+   "The Thief's Story",
+   "The Midnight Visitor",
+   "A Question of Trust",
+   "Footprints without Feet",
+   "The Making of a Scientist",
+   "The Necklace",
+   "Bholi",
+   "The Book That Saved the Earth"
+  ],
+  "Hindi": []
+ },
+ "exams": {
+  "Mathematics": "2027-02-17",
+  "Science": "2027-02-22",
+  "English": "2027-02-26",
+  "Hindi": "2027-03-03",
+  "Social Science": "2027-03-08"
+ },
+ "links": [
+  [
+   "All official 2026-27 sample papers and marking schemes",
+   "https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html"
+  ],
+  [
+   "Maths Standard paper",
+   "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-SQP.pdf"
+  ],
+  [
+   "Maths Standard marking scheme",
+   "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-MS.pdf"
+  ],
+  [
+   "Maths Basic paper",
+   "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsBasic-SQP.pdf"
+  ],
+  [
+   "Maths Basic marking scheme",
+   "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsBasic-MS.pdf"
+  ],
+  [
+   "Science paper",
+   "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/Science-SQP.pdf"
+  ],
+  [
+   "Social Science paper",
+   "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/SocialScience-SQP.pdf"
+  ],
+  [
+   "Social Science marking scheme",
+   "https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/SocialScience-MS.pdf"
+  ]
+ ]
+}

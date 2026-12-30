@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BoardBuddy</title>
+<style>
+:root{--bg:#f8f7fc;--card:#fff;--ink:#231b3d;--mut:#6d6685;--v:#6d46d6;--line:#e6e1f4;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#15111f;--card:#201a30;--ink:#eeeaf8;--mut:#aaa3c0;--v:#a98cff;--line:#362d4d;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 96px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:8px}
+@media(min-width:1000px){nav{top:0;right:auto;width:180px;flex-direction:column;justify-content:flex-start}main{padding-left:196px}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+h1{margin:0;font-size:1.7rem}h2{font-size:1.05rem;margin:0 0 8px}small{color:var(--mut)}
+button,input,select{font:inherit;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+button{cursor:pointer;color:var(--v)}.on{background:var(--v);color:var(--card)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;flex-wrap:wrap}
+progress{width:100%;accent-color:var(--v)}a{color:var(--v)}
+</style><main id=m></main><nav id=n></nav>
+<script>
+let D,tab="Today";
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+async function api(u,body,method){const r=await fetch("/api/"+u,body?{method:method||"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});
+ if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(typeof e.detail=="string"?e.detail:"Request failed")}return r.json()}
+const card=(h,b)=>`<section><h2>${h}</h2>${b}</section>`;
+function login(msg=""){$("n").innerHTML="";$("m").innerHTML="<h1>BoardBuddy</h1><p>Your personal board examination companion.</p>"+card("Sign in",`<select id=r><option value=student>Student</option><option value=guardian>Sibling</option></select> <input id=p type=password placeholder=Password> <button onclick="signin()">Sign in</button><p>${esc(msg)}</p><small>Study activity recorded in BoardBuddy is shared with the sibling account. Nothing outside this app is tracked.</small>`)}
+async function signin(){try{await api("login",{role:$("r").value,password:$("p").value});await load()}catch(e){login(e.message)}}
+async function load(){try{D=await api("state");draw()}catch(e){login()}}
+async function ev(o){try{await api("event",o);await load()}catch(e){alert(e.message)}}
+function progress(){return card("Syllabus marked complete",Object.entries(D.chapters).map(([s,c])=>{const n=c.filter(x=>D.done[s+" — "+x]).length;return `<div>${s} <small>${c.length?n+" of "+c.length+" chapters":"chapter list not added yet"}</small><progress max="${c.length||1}" value="${n}"></progress></div>`}).join(""))}
+const feed=()=>card("Activity",D.activity.slice(0,30).map(a=>`<div class=row><span>${esc(a.text)}</span><small>${a.at.slice(0,16).replace("T"," ")}</small></div>`).join("")||"Nothing recorded yet.");
+function draw(){const g=D.role=="guardian",tabs=g?["Monitor"]:["Today","Subjects","Papers"];if(!tabs.includes(tab))tab=tabs[0];
+ $("n").innerHTML=tabs.map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';draw()">${t}</button>`).join("")+`<button onclick="api('logout',{}).then(load)">Sign out</button>`;
+ let h=`<h1>${tab}</h1>`;
+ if(tab=="Today"){h+=card("Exam countdown",Object.entries(D.exams).map(([s,d])=>`<div class=row><span>${s} <small>${d}</small></span><b>${Math.round((new Date(d)-new Date(D.today))/864e5)} days</b></div>`).join(""));
+  h+=card("Daily goal",`${D.todayCount} of ${D.settings.goal} tasks<progress max="${D.settings.goal}" value="${D.todayCount}"></progress><input id=min type=number min=1 max=240 value=30 style=width:80px> minutes <button onclick="ev({kind:'session',minutes:+$('min').value})">Log study session</button>`);
+  h+=card("Revise today",D.due.map(d=>`<div class=row><span>${d.key}</span><button onclick="ev({kind:'revision',key:'${d.id.replace(/'/g,"\\'")}'})">Mark revised</button></div>`).join("")||"No revision due.")+progress()+feed()+"<small>Your sibling can see this activity.</small>"}
+ if(tab=="Subjects")h+=Object.entries(D.chapters).map(([s,c])=>card(s,c.map((x,i)=>{const k=s+" — "+x;return `<div class=row><span>${x}</span>${D.done[k]?"<small>Completed "+D.done[k]+"</small>":`<button onclick="ev({kind:'chapter',key:D.chapters['${s}'][${i}]&&'${s} — '+D.chapters['${s}'][${i}]})">Mark complete</button>`}</div>`}).join("")||"Tell us whether she takes Hindi A or B.")).join("")+"<small>Chapter lists are not yet verified against the 2026-27 CBSE syllabus.</small>";
+ if(tab=="Papers")h+=card("Official CBSE papers",D.links.map(([n,u])=>`<div class=row><a href="${u}" target=_blank rel=noopener>${n}</a></div>`).join(""))+card("Record a finished paper",`<input id=pk placeholder="Paper name" maxlength=120> <input id=sc type=number placeholder=Score> out of <input id=mx type=number value=80 style=width:80px> <input id=tm type=number placeholder=Minutes style=width:100px> <button onclick="ev({kind:'paper',key:$('pk').value,score:+$('sc').value,max:+$('mx').value,minutes:+$('tm').value})">Save result</button>`);
+ if(g){const p=D.activity.filter(a=>a.kind=="paper");h+=progress()+card("Papers",p.length?`Average ${Math.round(p.reduce((t,a)=>t+a.score/a.max*100,0)/p.length)}% across ${p.length} (self-marked)`:"No papers recorded.")+card("Revision due",D.due.map(d=>`<div>${d.key} <small>since ${d.due}</small></div>`).join("")||"None.")+feed()+card("Alerts",`Daily goal <input id=gl type=number min=1 max=10 value="${D.settings.goal}" style=width:70px><br>`+["chapter","session","revision","paper","goal"].map(k=>`<label><input type=checkbox name=k value=${k} ${D.settings.notify.includes(k)?"checked":""}> ${k} </label>`).join("")+`<br><button onclick="save()">Save alerts</button>`)}
+ $("m").innerHTML=h}
+async function save(){await api("settings",{goal:+$("gl").value,notify:[...document.querySelectorAll("[name=k]:checked")].map(x=>x.value)},"PUT");await load()}
+load()
+</script>
